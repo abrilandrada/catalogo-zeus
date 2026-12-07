@@ -1,17 +1,21 @@
 <!-- Este parcial representa una sola tarjeta de producto. Lo reutilizamos dentro de un bucle para mostrar la imagen, nombre, descripción, precio y el estado del stock. -->
 
 <article class="tarjeta-producto">
-  <img src="<%= producto.imagen %>" alt="<%= producto.nombre %>" class="producto-img">
+  <div class="producto-media">
+    <img src="<%= producto.imagen %>" alt="<%= producto.nombre %>" class="producto-img">
+    <% if (producto.stock > 0) { %>
+      <span class="badge disponible"><span class="punto-stock"></span>En stock</span>
+    <% } else { %>
+      <span class="badge agotado">Sin stock</span>
+    <% } %>
+  </div>
 
   <div class="producto-info">
     <h3><%= producto.nombre %></h3>
     <p class="descripcion"><%= producto.descripcion %></p>
-    <p class="precio">$<%= producto.precio %></p>
-
-    <% if (producto.stock > 0) { %>
-      <span class="badge disponible">Disponible</span>
-    <% } else { %>
-      <span class="badge agotado">Sin stock</span>
-    <% } %>
+    <div class="producto-footer">
+      <p class="precio"><span>$</span><%= producto.precio %></p>
+      <a class="boton-consulta" href="https://wa.me/5492657713297?text=Hola%20Abril,%20quiero%20consultar%20por%20<%= encodeURIComponent(producto.nombre) %>" target="_blank" rel="noopener noreferrer" aria-label="Consultar <%= producto.nombre %> por WhatsApp">Consultar</a>
+    </div>
   </div>
 </article>
